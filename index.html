@@ -150,6 +150,8 @@ function card(g){
   return '<a class="g" href="'+href+'" target="_blank" rel="noopener"><div class="art"><div class="ph">'+esc(g.n.charAt(0).toUpperCase())+'</div>'+art+'<div class="badges">'+bd+'</div></div><div class="nm" title="'+esc(g.n)+'">'+esc(g.n)+'</div>'
     +'<div class="sub"><span>'+(g.id?'Steam '+g.id:'')+'</span><span class="st">View on Steam ›</span></div></a>';
 }
+function sk(g){if(g._k===undefined){var k=g.n.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();g._g=/^[a-z0-9]/.test(k)?0:1;g._k=k;}return g._k;}
+function cmpN(a,b){sk(a);sk(b);return (a._g-b._g)||(a._k<b._k?-1:a._k>b._k?1:0);}
 function build(){
   var t=q.value.trim().toLowerCase();
   list=GAMES.filter(function(g){
@@ -157,8 +159,8 @@ function build(){
     if(tab==='online'&&!g.online) return false;
     return !t||g.n.toLowerCase().indexOf(t)>=0||String(g.id)===t;
   });
-  if(sortSel.value==='new') list.sort(function(a,b){return (b.isNew-a.isNew)||((b.t||0)-(a.t||0))||a.n.localeCompare(b.n);});
-  else list.sort(function(a,b){return a.n.localeCompare(b.n);});
+  if(sortSel.value==='new') list.sort(function(a,b){return (b.isNew-a.isNew)||((b.t||0)-(a.t||0))||cmpN(a,b);});
+  else list.sort(cmpN);
   shown=0; grid.innerHTML=''; more();
   if(!list.length) grid.innerHTML='<div class="empty">No game found. Try another name — or request it in the app.</div>';
 }
