@@ -171,16 +171,16 @@ var qt;q.oninput=function(){clearTimeout(qt);qt=setTimeout(build,120);};sortSel.
 function setData(games,updated){
   var on={};ONLINE.forEach(function(o){if(o.id)on[o.id]=1;});
   var seen={};GAMES=[];
-  games.forEach(function(g){g.online=!!on[g.id];seen[g.id]=1;GAMES.push(g);});
+  games.forEach(function(g){g.online=!!on[g.id]||!!g.online;seen[g.id]=1;GAMES.push(g);});
   ONLINE.forEach(function(o){if(!o.id||!seen[o.id])GAMES.push({n:o.n,id:o.id,online:true});});
-  document.getElementById('cAll').textContent=GAMES.length.toLocaleString();
+  var tot=Math.max(GAMES.length,window.TOTAL||0);document.getElementById('cAll').textContent=tot.toLocaleString();
   var nn=GAMES.filter(function(g){return g.isNew;}).length, no=GAMES.filter(function(g){return g.online;}).length;
   document.getElementById('cNew').textContent=nn;document.getElementById('cOnl').textContent=no;
-  document.getElementById('tAll').textContent=GAMES.length;document.getElementById('tNew').textContent=nn;document.getElementById('tOnl').textContent=no;
+  document.getElementById('tAll').textContent=tot.toLocaleString();document.getElementById('tNew').textContent=nn;document.getElementById('tOnl').textContent=no;
   if(updated)document.getElementById('upd').textContent='Last updated '+new Date(updated).toLocaleString();
   build();
 }
-window.glData=function(r){ if(r&&r.ok) setData(r.games.map(function(x){return{n:x.n,id:x.id,isNew:!!x.nw,fix:!!x.fx,t:x.t||0};}),r.at); };
+window.glData=function(r){ if(r&&r.ok){ window.TOTAL=r.total||0; setData(r.games.map(function(x){return{n:x.n,id:x.id,isNew:!!x.nw,fix:!!x.fx,online:!!x.on,t:x.t||0};}),r.at); } };
 if(window.MOCK) setData(window.MOCK,Date.now());
 else{var sc=document.createElement('script');sc.src=SERVER+'?mode=pub_games&callback=glData&_='+Math.floor(Date.now()/600000);document.body.appendChild(sc);}
 </script>
