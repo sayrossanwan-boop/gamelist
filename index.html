@@ -79,7 +79,9 @@ h1 em{font-style:normal;color:var(--pink)}
 .g.feat .art .vi{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;line-height:.9;padding-top:6px}
 .g.feat .art .vi b{display:block;font-weight:900;font-size:64px;letter-spacing:.02em;background:linear-gradient(180deg,#fff 10%,#ffd1ea 55%,#ff7cc4);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
 .g.feat .art .vi small{display:block;font-weight:800;font-size:11px;letter-spacing:.34em;color:#fff;opacity:.9;margin-bottom:6px}
-.g.feat .art .shine{position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:featShine 4.2s ease-in-out infinite}
+.g.feat .art img.cov{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .4s}
+.g.feat .art img.cov.ok{opacity:1}
+.g.feat .art .shine{position:absolute;inset:0;z-index:2;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:featShine 4.2s ease-in-out infinite}
 @keyframes featShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .ribbon{position:absolute;top:12px;right:-34px;z-index:3;transform:rotate(38deg);background:linear-gradient(90deg,#ffb347,#ffd27a);color:#2a1300;font-size:10px;font-weight:900;letter-spacing:.14em;padding:4px 40px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .g.feat .sub .st{color:var(--gold)}
@@ -167,7 +169,8 @@ function card(g){
 }
 var GTAVI={n:'Grand Theft Auto VI',feat:true,k:'grand theft auto vi gta 6 gta vi gtavi gta6'};
 function featCard(){
-  return '<a class="g feat" href="/download/"><div class="art"><div class="sun"></div><div class="vi"><div><small>GRAND THEFT AUTO</small><b>VI</b></div></div><div class="shine"></div>'
+  return '<a class="g feat" href="/download/"><div class="art"><div class="sun"></div><div class="vi"><div><small>GRAND THEFT AUTO</small><b>VI</b></div></div>'
+    +'<img class="cov" src="gtavi.jpg" alt="Grand Theft Auto VI" onload="this.classList.add(\'ok\')" onerror="this.remove()"><div class="shine"></div>'
     +'<div class="ribbon">FEATURED</div></div>'
     +'<div class="nm" title="Grand Theft Auto VI">Grand Theft Auto VI</div>'
     +'<div class="sub"><span>FULL VERSION</span><span class="st">Get it in Dooftools ›</span></div></a>';
