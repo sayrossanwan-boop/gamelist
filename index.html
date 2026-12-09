@@ -70,6 +70,21 @@ h1 em{font-style:normal;color:var(--pink)}
 .nm{position:relative;padding:2px 14px 14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{display:flex;justify-content:space-between;padding:0 14px 14px;margin-top:-8px;font-size:12px;color:var(--mut)}
 .sub .st{color:var(--pink2)}
+/* GTA VI - featured (naka-highlight, laging una sa All) */
+.g.feat{border:1.5px solid rgba(255,179,71,.85);box-shadow:0 0 0 1px rgba(255,179,71,.25),0 0 28px -4px rgba(255,124,196,.55);animation:featGlow 3.2s ease-in-out infinite}
+.g.feat:hover{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,179,71,.45),0 18px 44px -14px rgba(255,124,196,.75)}
+@keyframes featGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,179,71,.25),0 0 22px -6px rgba(255,124,196,.45)}50%{box-shadow:0 0 0 1px rgba(255,179,71,.5),0 0 34px -2px rgba(255,179,71,.6)}}
+.g.feat .art{background:linear-gradient(180deg,#2a0f4a 0%,#7a1f6e 42%,#ff4f8b 72%,#ffb347 100%);overflow:hidden}
+.g.feat .art .sun{position:absolute;left:50%;bottom:-38%;width:62%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#ffe08a 0%,#ff9f43 45%,rgba(255,79,139,0) 72%);opacity:.9}
+.g.feat .art .vi{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;line-height:.9;padding-top:6px}
+.g.feat .art .vi b{display:block;font-weight:900;font-size:64px;letter-spacing:.02em;background:linear-gradient(180deg,#fff 10%,#ffd1ea 55%,#ff7cc4);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.g.feat .art .vi small{display:block;font-weight:800;font-size:11px;letter-spacing:.34em;color:#fff;opacity:.9;margin-bottom:6px}
+.g.feat .art .shine{position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:featShine 4.2s ease-in-out infinite}
+@keyframes featShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.ribbon{position:absolute;top:12px;right:-34px;z-index:3;transform:rotate(38deg);background:linear-gradient(90deg,#ffb347,#ffd27a);color:#2a1300;font-size:10px;font-weight:900;letter-spacing:.14em;padding:4px 40px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.g.feat .sub .st{color:var(--gold)}
+@media(max-width:900px){.g.feat .art .vi b{font-size:40px}.g.feat .art .vi small{font-size:8px;letter-spacing:.22em}.ribbon{font-size:8px;right:-38px;top:9px}}
+@media (prefers-reduced-motion:reduce){.g.feat,.g.feat .art .shine{animation:none}}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:60px 0}
 .more{display:block;margin:10px auto 0;height:1px}
 
@@ -150,6 +165,13 @@ function card(g){
   return '<a class="g" href="'+href+'" target="_blank" rel="noopener"><div class="art"><div class="ph">'+esc(g.n.charAt(0).toUpperCase())+'</div>'+art+'<div class="badges">'+bd+'</div></div><div class="nm" title="'+esc(g.n)+'">'+esc(g.n)+'</div>'
     +'<div class="sub"><span>'+(g.id?'Steam '+g.id:'')+'</span><span class="st">View on Steam ›</span></div></a>';
 }
+var GTAVI={n:'Grand Theft Auto VI',feat:true,k:'grand theft auto vi gta 6 gta vi gtavi gta6'};
+function featCard(){
+  return '<a class="g feat" href="/download/"><div class="art"><div class="sun"></div><div class="vi"><div><small>GRAND THEFT AUTO</small><b>VI</b></div></div><div class="shine"></div>'
+    +'<div class="ribbon">FEATURED</div></div>'
+    +'<div class="nm" title="Grand Theft Auto VI">Grand Theft Auto VI</div>'
+    +'<div class="sub"><span>FULL VERSION</span><span class="st">Get it in Dooftools ›</span></div></a>';
+}
 function sk(g){if(g._k===undefined){var k=g.n.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();g._g=/^[a-z0-9]/.test(k)?0:1;g._k=k;}return g._k;}
 function cmpN(a,b){sk(a);sk(b);return (a._g-b._g)||(a._k<b._k?-1:a._k>b._k?1:0);}
 function build(){
@@ -161,8 +183,11 @@ function build(){
   });
   if(sortSel.value==='new') list.sort(function(a,b){return (b.isNew-a.isNew)||((b.t||0)-(a.t||0))||cmpN(a,b);});
   else list.sort(cmpN);
-  shown=0; grid.innerHTML=''; more();
-  if(!list.length) grid.innerHTML='<div class="empty">No game found. Try another name — or request it in the app.</div>';
+  shown=0; grid.innerHTML='';
+  var fv=tab==='all'&&(!t||GTAVI.n.toLowerCase().indexOf(t)>=0||GTAVI.k.indexOf(t)>=0);   // GTA VI: laging una (highlighted)
+  if(fv) grid.insertAdjacentHTML('beforeend',featCard());
+  more();
+  if(!list.length&&!fv) grid.innerHTML='<div class="empty">No game found. Try another name — or request it in the app.</div>';
 }
 function more(){var h='',end=Math.min(list.length,shown+PAGE);for(var i=shown;i<end;i++)h+=card(list[i]);grid.insertAdjacentHTML('beforeend',h);shown=end;}
 new IntersectionObserver(function(e){if(e[0].isIntersecting&&shown<list.length)more();},{rootMargin:'800px'}).observe(document.getElementById('more'));
