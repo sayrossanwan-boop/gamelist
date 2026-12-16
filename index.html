@@ -67,6 +67,7 @@ h1 em{font-style:normal;color:var(--pink)}
 .b.new{background:var(--pink);color:#fff}
 .b.fix{background:rgba(77,255,176,.18);color:var(--green);border:1px solid rgba(77,255,176,.45)}
 .b.onl{background:rgba(56,232,255,.16);color:var(--cyan);border:1px solid rgba(56,232,255,.45)}
+.b.blk{background:rgba(255,77,109,.16);color:#ff5d72;border:1px solid rgba(255,77,109,.5)}
 .nm{position:relative;padding:2px 14px 14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{display:flex;justify-content:space-between;padding:0 14px 14px;margin-top:-8px;font-size:12px;color:var(--mut)}
 .sub .st{color:var(--pink2)}
@@ -118,13 +119,14 @@ footer .fl{display:flex;gap:20px;margin-left:auto}
     <div class="chip"><b id="cAll">–</b>games</div>
     <div class="chip"><b id="cNew">–</b>new this week</div>
     <div class="chip"><b id="cOnl">–</b>playable online</div>
+    <div class="chip"><b id="cBlk">–</b>blocked (can't fix)</div>
   </div>
   <p class="upd" id="upd"></p>
 </div></header>
 
 <div class="bar"><div class="wrap">
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search a game…" autocomplete="off"></label>
-  <div class="tabs" id="tabs"><button class="on" data-t="all">All<i id="tAll"></i></button><button data-t="new">New this week<i id="tNew"></i></button><button data-t="online">Playable online<i id="tOnl"></i></button></div>
+  <div class="tabs" id="tabs"><button class="on" data-t="all">All<i id="tAll"></i></button><button data-t="new">New this week<i id="tNew"></i></button><button data-t="online">Playable online<i id="tOnl"></i></button><button data-t="blocked">Blocked<i id="tBlk"></i></button></div>
   <select class="sort" id="sort"><option value="az">A – Z</option><option value="new">Newest first</option></select>
 </div></div>
 
@@ -152,6 +154,7 @@ footer .fl{display:flex;gap:20px;margin-left:auto}
 var SERVER = "https://script.google.com/macros/s/AKfycbxK40YWsJAMER31d2Pbg0aB_5xKn9bRLS5Q5KpKqoezoQl3hyIzMAHW6brFFjsHn0vk/exec";
 const ALL=[],ONLINE=[{"n": "7 Days to Die", "id": 251570}, {"n": "A Way Out", "id": 1222700}, {"n": "Among Us", "id": 945360}, {"n": "Arma", "id": 65780}, {"n": "Arma 3", "id": 107410}, {"n": "Avatar: The Last Airbender – The Fighting Game", "id": null}, {"n": "BeamNG.drive", "id": 284160}, {"n": "Bodycam", "id": 2406770}, {"n": "Bodycam Zombie Update", "id": null}, {"n": "Borderlands 4", "id": 1285190}, {"n": "Burgling Games", "id": null}, {"n": "Bus Simulator 27", "id": 2397320}, {"n": "Civilization VI: The Complete Edition", "id": null}, {"n": "Civilization VII", "id": null}, {"n": "Conan Exiles Enhanced", "id": 440900}, {"n": "Construction Simulator 2015", "id": 289950}, {"n": "Crimson Moon", "id": 2360350}, {"n": "Cure: A Hospital Simulator", "id": 2786550}, {"n": "Daemon X Machina: Titanic Scion", "id": 1342490}, {"n": "Dying Light: The Beast", "id": 3008130}, {"n": "Euro Truck Simulator 2", "id": 227300}, {"n": "F1 Race Stars", "id": null}, {"n": "Fantasy Life i: The Girl Who Steals Time", "id": 2993780}, {"n": "Farming Simulator 25", "id": 2300320}, {"n": "Fast Food Simulator", "id": 1433960}, {"n": "Grounded 2", "id": 2661300}, {"n": "Hot Wheels Unleashed: Infinite Rush", "id": null}, {"n": "How to Fish", "id": 4001890}, {"n": "Incursion Red River", "id": 2116120}, {"n": "Moon Scavengers", "id": null}, {"n": "No Man's Sky", "id": 275850}, {"n": "Overcooked! All You Can Eat", "id": 1243830}, {"n": "PC Cafe Simulator", "id": 3375990}, {"n": "PEAK", "id": 3506430}, {"n": "Permafrost", "id": 2254990}, {"n": "Phasmophobia", "id": 739630}, {"n": "Plants vs. Zombies Garden Warfare 2", "id": 1922560}, {"n": "Project Zomboid", "id": 108600}, {"n": "R.E.P.O.", "id": 3241660}, {"n": "Scam With Your Friends", "id": 4954910}, {"n": "Schedule I", "id": 3164500}, {"n": "Sid Meier's Civilization VII", "id": 1295660}, {"n": "South Park: Snow Day!", "id": 1214650}, {"n": "Species: Unknown", "id": 2747330}, {"n": "State of Decay 2: Juggernaut Edition", "id": 495420}, {"n": "Tekken 8", "id": 1778820}, {"n": "Total War: Warhammer", "id": 364360}, {"n": "Valheim", "id": 892970}];
 
+const BLOCKED=[{"n":"NBA 2K24","id":2338770},{"n":"NBA 2K25","id":2878980},{"n":"NBA 2K26","id":3472040},{"n":"ARC Raiders","id":1808500},{"n":"PUBG: BATTLEGROUNDS","id":578080},{"n":"Call of Duty: Warzone","id":1962663},{"n":"Counter-Strike 2","id":730},{"n":"Apex Legends","id":1172470},{"n":"Tom Clancy's Rainbow Six Siege","id":359550},{"n":"Overwatch 2","id":2357570},{"n":"Destiny 2","id":1085660},{"n":"Rust","id":252490},{"n":"Dead by Daylight","id":381210},{"n":"THE FINALS","id":2073850},{"n":"Marvel Rivals","id":2767030},{"n":"Delta Force","id":2507950},{"n":"NARAKA: BLADEPOINT","id":1203220},{"n":"Hunt: Showdown 1896","id":594650},{"n":"Sea of Thieves","id":1172620},{"n":"HELLDIVERS 2","id":553850},{"n":"Battlefield 2042","id":1517290},{"n":"Warframe","id":230410},{"n":"War Thunder","id":236390}];
 var GAMES=[], tab='all', shown=0, PAGE=60, list=[];
 var grid=document.getElementById('grid'), q=document.getElementById('q'), sortSel=document.getElementById('sort');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -160,7 +163,8 @@ function imgErr(im){var s=(+im.dataset.s||0)+1;if(s<CDN.length){im.dataset.s=s;i
 function card(g){
   var bd='';
   if(g.isNew) bd+='<span class="b new">NEW</span>';
-  if(g.online) bd+='<span class="b onl">ONLINE</span>';
+  if(g.blocked) bd+='<span class="b blk">ONLINE-ONLY</span>';
+  else if(g.online) bd+='<span class="b onl">ONLINE</span>';
   else if(g.fix) bd+='<span class="b fix">FIX READY</span>';
   var art=g.id?'<img loading="lazy" data-id="'+g.id+'" src="'+CDN[0]+g.id+'/header.jpg" onload="this.classList.add(\'ok\')" onerror="imgErr(this)" alt="">':'';
   var href=g.id?'https://store.steampowered.com/app/'+g.id+'/':'#';
@@ -180,8 +184,10 @@ function cmpN(a,b){sk(a);sk(b);return (a._g-b._g)||(a._k<b._k?-1:a._k>b._k?1:0);
 function build(){
   var t=q.value.trim().toLowerCase();
   list=GAMES.filter(function(g){
+    if(g.blocked&&tab!=='blocked'&&!(tab==='all'&&t)) return false;
     if(tab==='new'&&!g.isNew) return false;
     if(tab==='online'&&!g.online) return false;
+    if(tab==='blocked'&&!g.blocked) return false;
     return !t||g.n.toLowerCase().indexOf(t)>=0||String(g.id)===t;
   });
   if(sortSel.value==='new') list.sort(function(a,b){return (b.isNew-a.isNew)||((b.t||0)-(a.t||0))||cmpN(a,b);});
@@ -198,13 +204,15 @@ document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function
 var qt;q.oninput=function(){clearTimeout(qt);qt=setTimeout(build,120);};sortSel.onchange=build;
 function setData(games,updated){
   var on={};ONLINE.forEach(function(o){if(o.id)on[o.id]=1;});
+  var blk={};BLOCKED.forEach(function(o){if(o.id)blk[o.id]=1;});
   var seen={};GAMES=[];
-  games.forEach(function(g){g.online=!!on[g.id]||!!g.online;seen[g.id]=1;GAMES.push(g);});
+  games.forEach(function(g){g.online=!!on[g.id]||!!g.online;g.blocked=!!blk[g.id];seen[g.id]=1;GAMES.push(g);});
   ONLINE.forEach(function(o){if(!o.id||!seen[o.id])GAMES.push({n:o.n,id:o.id,online:true});});
+  BLOCKED.forEach(function(o){if(!o.id||!seen[o.id]){seen[o.id]=1;GAMES.push({n:o.n,id:o.id,blocked:true});}});
   var tot=Math.max(GAMES.length,window.TOTAL||0);document.getElementById('cAll').textContent=tot.toLocaleString();
-  var nn=GAMES.filter(function(g){return g.isNew;}).length, no=GAMES.filter(function(g){return g.online;}).length;
-  document.getElementById('cNew').textContent=nn;document.getElementById('cOnl').textContent=no;
-  document.getElementById('tAll').textContent=tot.toLocaleString();document.getElementById('tNew').textContent=nn;document.getElementById('tOnl').textContent=no;
+  var nn=GAMES.filter(function(g){return g.isNew;}).length, no=GAMES.filter(function(g){return g.online;}).length, nb=GAMES.filter(function(g){return g.blocked;}).length;
+  document.getElementById('cNew').textContent=nn;document.getElementById('cOnl').textContent=no;document.getElementById('cBlk').textContent=nb;
+  document.getElementById('tAll').textContent=tot.toLocaleString();document.getElementById('tNew').textContent=nn;document.getElementById('tOnl').textContent=no;document.getElementById('tBlk').textContent=nb;
   if(updated)document.getElementById('upd').textContent='Last updated '+new Date(updated).toLocaleString();
   build();
 }
